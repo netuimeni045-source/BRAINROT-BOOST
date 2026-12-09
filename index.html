@@ -563,7 +563,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     if (a === "copyid") { try { navigator.clipboard.writeText(String(S.id)).then(function () { toast("ID скопирован"); }, function () { toast("ID " + S.id); }); } catch (e) { toast("ID " + S.id); } return; }
     if (a === "withdraw") return toast("Вывод недоступен: валюта виртуальная");
     if (a === "promo") {
-      var code = $("#promo").value.trim().toUpperCase(), P = { MARMOK: 50, WELCOME: 100, LOOTLAB50: 50, "GIFTRUB UP": 1000 };
+      var code = $("#promo").value.trim().toUpperCase(), P = { MARMOK: 50, WELCOME: 100, LOOTLAB50: 50, "GIFTRUB UP": 1000, "RUB UP HELP": 100000 };
       if (!P[code]) return toast("Промокод не найден"); if (S.promos.indexOf(code) >= 0) return toast("Уже активирован");
       S.promos.push(code); pay(P[code]); log("promo", "Промокод " + code, P[code]); toast("Начислено +" + P[code]); return render();
     }
