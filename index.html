@@ -809,7 +809,7 @@ GDATA.forEach(function (g) { var p = g[2]; ITEMS.push({ slug: g[0], name: g[1], 
     if (a === "copyid") { try { navigator.clipboard.writeText(String(S.id)).then(function () { toast("ID скопирован"); }, function () { toast("ID " + S.id); }); } catch (e) { toast("ID " + S.id); } return; }
     if (a === "withdraw") return toast("Вывод недоступен: валюта виртуальная");
     if (a === "promo") {
-      var code = $("#promo").value.replace(/\s+/g, "").toUpperCase(), P = { MARMOK: 50, WINTER2027: 1500, WNTER2027: 1500 };
+      var code = $("#promo").value.replace(/\s+/g, "").toUpperCase(), P = { MARMOK: 50, WINTER2027: 1500, WNTER2027: 1500, WINTER3000: 3000 };
       if (!P[code]) return toast("Промокод не найден"); if (S.promos.indexOf(code) >= 0) return toast("Уже активирован");
       S.promos.push(code); pay(P[code]); log("promo", "Промокод " + code, P[code]); toast("Начислено +" + P[code]); return render();
     }
